@@ -1,23 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import Header from './components/Header';
+import ProductsPage from './pages/ProductsPage';
+import CartPage from './pages/CartPage';
+import CheckoutPage from './pages/CheckoutPage';
 
 function App() {
+  const [currentView, setCurrentView] = useState('products');
+
+  const handleNavigate = (view) => {
+    setCurrentView(view);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="min-h-screen bg-gray-50">
+      <Header onNavigate={handleNavigate} currentView={currentView} />
+      
+      {currentView === 'products' && <ProductsPage />}
+      {currentView === 'cart' && <CartPage onNavigate={handleNavigate} />}
+      {currentView === 'checkout' && <CheckoutPage onNavigate={handleNavigate} />}
     </div>
   );
 }
